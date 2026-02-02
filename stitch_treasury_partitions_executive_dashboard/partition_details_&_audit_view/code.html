@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Partition Details &amp; Audit View</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2230",
+                        "border-light": "#e7ebf3",
+                        "border-dark": "#2a3447",
+                        "text-main-light": "#0d121b",
+                        "text-main-dark": "#e2e8f0",
+                        "text-secondary-light": "#4c669a",
+                        "text-secondary-dark": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for table if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main-light dark:text-text-main-dark antialiased transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main-light dark:text-text-main-dark">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">TreasuryOS</h2>
+</div>
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-border-light dark:border-border-dark">
+<div class="text-text-secondary-light dark:text-text-secondary-dark flex border-none bg-background-light dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg rounded-l-none border-none bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark focus:outline-0 focus:ring-0 h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 pl-2 text-sm font-normal leading-normal" placeholder="Search accounts..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-text-main-light dark:text-text-main-dark hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Accounts</a>
+<a class="text-text-main-light dark:text-text-main-dark hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Partitions</a>
+<a class="text-text-main-light dark:text-text-main-dark hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Reports</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center text-text-secondary-light dark:text-text-secondary-dark hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-border-light dark:border-border-dark" data-alt="User profile avatar showing a professional person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBc30MIY93dpKnQYmbs-YoKLzWTYp8t3SiBsNaj3XbmZpIGOxrNy4IxD8F_2H9JMEDXBuknQFTGz0r-VVWwfyZICI0b-g50RNSSbicshVsCOfxhQXYcbJWdIpHpTlnRrLCQjCbPkKC43N8j9zAija5vuvsbJjit9OYj-z2XPDBIFTdPg2DEweigUOxlaYQuejFyUP7NbZq4y2pvqXU0jPv4eq8ZzAQG7CjOZWlSlpEcO4uIvdF8QQfXCTWg9GVWmHNEYcyRWsrRZsx8");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 md:px-10 py-6 max-w-[1440px] mx-auto w-full">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 py-2 mb-4">
+<a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary text-sm font-medium leading-normal flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+                    Global Treasury
+                </a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">/</span>
+<a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary text-sm font-medium leading-normal" href="#">Accounts</a>
+<span class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium leading-normal">/</span>
+<span class="text-text-main-light dark:text-text-main-dark text-sm font-semibold leading-normal">Project Alpha</span>
+</div>
+<!-- Page Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<h1 class="text-text-main-light dark:text-text-main-dark text-3xl md:text-4xl font-extrabold leading-tight tracking-[-0.033em]">Project Alpha</h1>
+<span class="inline-flex items-center gap-1 rounded-full bg-green-100 dark:bg-green-900/30 px-2 py-1 text-xs font-bold text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800">
+<span class="h-2 w-2 rounded-full bg-green-500"></span>
+                            Active
+                        </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-text-secondary-light dark:text-text-secondary-dark text-sm">
+<span class="flex items-center gap-1 font-mono bg-background-light dark:bg-background-dark px-2 py-1 rounded border border-border-light dark:border-border-dark">
+                            0x829...3f92
+                            <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-primary">content_copy</span>
+</span>
+<span class="hidden sm:inline">•</span>
+<span>Created: Oct 12, 2023</span>
+<span class="hidden sm:inline">•</span>
+<span>Partition ID: P-2023-089</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-main-light dark:text-text-main-dark text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="hidden sm:inline">Settings</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-primary hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Report</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Content Column -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Stats / Balances -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- USD Card -->
+<div class="group flex flex-col justify-between rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-bold uppercase tracking-wider">USD Available</p>
+<p class="text-text-main-light dark:text-text-main-dark text-3xl font-bold tracking-tight font-mono">$4,500,230.00</p>
+</div>
+<div class="size-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">attach_money</span>
+</div>
+</div>
+<div class="w-full h-12 rounded bg-gradient-to-r from-blue-50/50 to-blue-100/50 dark:from-blue-900/10 dark:to-blue-800/10 relative overflow-hidden" data-alt="Abstract blue sparkline graph representing positive financial trend">
+<svg class="w-full h-full text-primary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 15 Q 10 18, 20 12 T 40 10 T 60 14 T 80 5 T 100 8" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<!-- EUR Card -->
+<div class="group flex flex-col justify-between rounded-xl p-6 bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm hover:border-primary/30 transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex flex-col gap-1">
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-bold uppercase tracking-wider">EUR Available</p>
+<p class="text-text-main-light dark:text-text-main-dark text-3xl font-bold tracking-tight font-mono">€1,200,000.00</p>
+</div>
+<div class="size-10 rounded-full bg-indigo-50 dark:bg-indigo-900/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+<span class="material-symbols-outlined">euro</span>
+</div>
+</div>
+<div class="w-full h-12 rounded bg-gradient-to-r from-indigo-50/50 to-indigo-100/50 dark:from-indigo-900/10 dark:to-indigo-800/10 relative overflow-hidden" data-alt="Abstract purple sparkline graph representing stable financial trend">
+<svg class="w-full h-full text-indigo-600 dark:text-indigo-400" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0 10 Q 25 12, 50 8 T 100 11" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Manage Funds Section -->
+<div class="rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-border-light dark:border-border-dark bg-background-light/50 dark:bg-background-dark/50 flex justify-between items-center">
+<h3 class="text-text-main-light dark:text-text-main-dark text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">currency_exchange</span>
+                                Liquidity Management
+                            </h3>
+<span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+                                MFA Required
+                            </span>
+</div>
+<div class="p-6">
+<div class="flex flex-col md:flex-row gap-4 items-center">
+<div class="flex-1 w-full">
+<label class="block text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark mb-1">Total On Hold</label>
+<div class="flex items-center gap-2 text-2xl font-bold text-text-main-light dark:text-text-main-dark">
+                                        $250,000.00
+                                        <span class="text-sm font-normal text-text-secondary-light dark:text-text-secondary-dark mt-1">USD</span>
+</div>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors min-w-[140px]">
+<span class="material-symbols-outlined text-[20px]">lock_clock</span>
+                                        Add HOLD
+                                    </button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-white dark:bg-gray-800 border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-700 text-text-main-light dark:text-text-main-dark font-semibold transition-colors min-w-[140px]">
+<span class="material-symbols-outlined text-[20px]">lock_open_right</span>
+                                        Release
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Transactions & Audit Tabs -->
+<div class="flex flex-col rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm min-h-[400px]">
+<!-- Tab Headers -->
+<div class="flex border-b border-border-light dark:border-border-dark">
+<button class="px-6 py-4 text-sm font-bold text-primary border-b-2 border-primary bg-primary/5 dark:bg-primary/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                                Ledger
+                            </button>
+<button class="px-6 py-4 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark hover:text-text-main-light dark:hover:text-text-main-dark hover:bg-background-light dark:hover:bg-background-dark/50 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                                Audit Trail
+                            </button>
+</div>
+<!-- Table Filters -->
+<div class="p-4 flex flex-wrap gap-3 items-center justify-between">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-md bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-xs font-medium text-text-main-light dark:text-text-main-dark hover:border-primary/50">All Transactions</button>
+<button class="px-3 py-1.5 rounded-md border border-transparent hover:bg-background-light dark:hover:bg-background-dark text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark">Deposits</button>
+<button class="px-3 py-1.5 rounded-md border border-transparent hover:bg-background-light dark:hover:bg-background-dark text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark">Withdrawals</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Export:</span>
+<button class="size-8 flex items-center justify-center rounded bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-primary">
+<span class="material-symbols-outlined text-[18px]">csv</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark text-text-secondary-light dark:text-text-secondary-dark hover:text-primary">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</button>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead class="bg-background-light dark:bg-background-dark border-y border-border-light dark:border-border-dark">
+<tr>
+<th class="px-6 py-3 text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider w-[180px]">Date / Time</th>
+<th class="px-6 py-3 text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Counterparty</th>
+<th class="px-6 py-3 text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Transaction Hash</th>
+<th class="px-6 py-3 text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider text-right">Amount</th>
+<th class="px-6 py-3 text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-text-main-light dark:text-text-main-dark">
+<div class="font-medium">Oct 24, 2023</div>
+<div class="text-xs text-text-secondary-light dark:text-text-secondary-dark">14:32:01 UTC</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-600">S</div>
+<span class="text-text-main-light dark:text-text-main-dark font-medium">Stripe Settlements</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-primary cursor-pointer hover:underline">
+                                            0x7a2...9b1c
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-mono font-medium text-green-600 dark:text-green-400">
+                                            + $142,500.00
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-text-main-light dark:text-text-main-dark">
+<div class="font-medium">Oct 23, 2023</div>
+<div class="text-xs text-text-secondary-light dark:text-text-secondary-dark">09:15:44 UTC</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-blue-100 flex items-center justify-center text-xs font-bold text-blue-600">A</div>
+<span class="text-text-main-light dark:text-text-main-dark font-medium">AWS Vendor Pay</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-primary cursor-pointer hover:underline">
+                                            0x3c4...2f8a
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-mono font-medium text-text-main-light dark:text-text-main-dark">
+                                            - $12,340.50
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-text-main-light dark:text-text-main-dark">
+<div class="font-medium">Oct 22, 2023</div>
+<div class="text-xs text-text-secondary-light dark:text-text-secondary-dark">11:20:10 UTC</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-purple-100 flex items-center justify-center text-xs font-bold text-purple-600">E</div>
+<span class="text-text-main-light dark:text-text-main-dark font-medium">Euro Treasury Bridge</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-primary cursor-pointer hover:underline">
+                                            0x1d9...4e5b
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-mono font-medium text-green-600 dark:text-green-400">
+                                            + €500,000.00
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-text-main-light dark:text-text-main-dark">
+<div class="font-medium">Oct 21, 2023</div>
+<div class="text-xs text-text-secondary-light dark:text-text-secondary-dark">16:45:00 UTC</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 flex items-center justify-center text-xs font-bold text-gray-600">O</div>
+<span class="text-text-main-light dark:text-text-main-dark font-medium">Ops Payroll</span>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-primary cursor-pointer hover:underline">
+                                            0x8f2...1a3d
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right font-mono font-medium text-text-main-light dark:text-text-main-dark opacity-60">
+                                            - $85,000.00
+                                        </td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300">
+                                                Pending
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Sidebar Column -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Configuration Card -->
+<div class="rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm p-6">
+<h3 class="text-text-main-light dark:text-text-main-dark font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">tune</span>
+                            Configuration
+                        </h3>
+<div class="space-y-4">
+<!-- Rule 1 -->
+<div class="flex justify-between items-center pb-3 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-50 dark:bg-green-900/20 flex items-center justify-center text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</div>
+<span class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Receipts</span>
+</div>
+<div class="flex items-center gap-1.5 text-green-600 dark:text-green-400 text-xs font-bold bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                    Enabled
+                                </div>
+</div>
+<!-- Rule 2 -->
+<div class="flex justify-between items-center pb-3 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</div>
+<span class="text-sm font-medium text-text-main-light dark:text-text-main-dark">Payments</span>
+</div>
+<div class="flex items-center gap-1.5 text-text-secondary-light dark:text-text-secondary-dark text-xs font-bold bg-background-light dark:bg-background-dark px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                                    Restricted
+                                </div>
+</div>
+<!-- Info -->
+<div class="pt-2 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Expiry Date</span>
+<span class="text-sm font-mono font-medium text-text-main-light dark:text-text-main-dark">Dec 31, 2024</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Daily Limit</span>
+<span class="text-sm font-mono font-medium text-text-main-light dark:text-text-main-dark">$1,000,000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">APY Interest</span>
+<span class="text-sm font-mono font-bold text-green-600 dark:text-green-400">4.20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Approvers Card -->
+<div class="rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-text-main-light dark:text-text-main-dark font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">security</span>
+                                Approvers
+                            </h3>
+<button class="text-primary text-xs font-bold hover:underline">Manage</button>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center border border-border-light dark:border-border-dark" data-alt="Portrait of Sarah Chief Financial Officer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAeUXUHWZsX5lJ6UBPU-O6zsOPbbXfKwydJwQbY7v_ENFcQSgSsQGkqH69BVn0IKhX9-qrLC-dxoi0JVv2pe4-h5tWYVai6cW_oSRcOx6KfU2jw_JoVqtos1XQ28S8Tgue3uteWAFtaflOjXERkemMqwOP-fN5MWejXjnANjaPVuoVvl0VI0qRYT-1zcL5VXFki2LwkBjvwhIag0zuUSAXw91K1jgJr6jYr70mbYGTiL-Y7_3xqvZaO2NKcunnw47KncFPfuYP-85E9");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Sarah J.</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Chief Financial Officer</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-cover bg-center border border-border-light dark:border-border-dark" data-alt="Portrait of Michael Senior Treasurer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAf8xx9cbWART1JHpyQPV9Ybfj_s2IZkf2Y_Ft_VECULkuUvbAUfkOgDMXUHnQNPCVR3bN06ci_OoriSkYHj3qPxpDUK4rnf5tFRQyI8GVwoVyBs9qIFRoikUZ_wFmXpxssSMLFUHnPx4yua884OXLHhQvmxGDhY-I1ZhO_OxcFgPUtg8NMlhiAl3dVjzJMlRnupbGceuYGzkQEtdB4yOK-uIWZ_EUsvhoEDO3OzommPmTibsqGujkZWJPy2v421JM7hJ_tEfS5nix2");'></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-text-main-light dark:text-text-main-dark">Michael T.</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">VP of Treasury</span>
+</div>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="size-9 rounded-full bg-background-light dark:bg-background-dark border border-dashed border-text-secondary-light dark:border-text-secondary-dark flex items-center justify-center text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</div>
+<span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark italic">Add new approver</span>
+</div>
+</div>
+</div>
+<!-- System Status Widget -->
+<div class="rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-6 text-white shadow-md" data-alt="Dark abstract gradient background for system status widget">
+<div class="flex items-center gap-2 mb-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-gray-300">Network Status</span>
+</div>
+<p class="text-sm font-medium mb-1">Blockchain Node Synced</p>
+<p class="text-xs text-gray-400">Block Height: 18,293,001</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

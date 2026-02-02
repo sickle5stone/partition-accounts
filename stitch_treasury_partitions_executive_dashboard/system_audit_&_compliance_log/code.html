@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Audit &amp; Compliance Log - TreasuryOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "text-main": "#0d121b",
+                        "text-secondary": "#4c669a",
+                        "border-color": "#e7ebf3",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display antialiased">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color dark:border-gray-800 bg-white dark:bg-background-dark px-10 py-3 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-text-main dark:text-white">
+<div class="size-8 flex items-center justify-center bg-primary rounded-lg text-white">
+<span class="material-symbols-outlined" style="font-size: 24px;">account_balance</span>
+</div>
+<h2 class="text-text-main dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">TreasuryOS</h2>
+</div>
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Dashboard</a>
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Accounts</a>
+<a class="text-primary font-bold text-sm leading-normal" href="#">Audit Log</a>
+<a class="text-text-main dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Settings</a>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-border-color dark:border-gray-700 bg-background-light dark:bg-gray-800">
+<div class="text-text-secondary dark:text-gray-400 flex border-none items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-main dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search logs" value=""/>
+</div>
+</label>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-semibold text-text-main dark:text-white">Alex V.</p>
+<p class="text-[10px] text-text-secondary">CFO</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-border-color dark:border-gray-700" data-alt="Profile picture of the current user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyDXIhFmSVcPw8qMHPm-X0AAuP6q5PdJb8pwf1xCmQ8FWU51tkC_grW02RIPR1XS-xlaRL9hsXZt2HCX_iBOfdS4TUy9-6xcjj18GI6OSdvXEHTmpBkf5vVjPHGYwQz5KgMFfWhrW_vFCp3cQaO2P0st8Oofe27cpAmvbUhAWkrvnOtqn_v0P9dgMAyVsFaKMo6Mudmd5va4jJrN8W7J32YUEmiHmRDpGZxho9DPyDVADjJutrFWbIsiKoX8Nf_gPdnGBSdTCUYYDV");'></div>
+</div>
+</div>
+</header>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-6 md:px-10 lg:px-40 flex flex-1 justify-center py-8">
+<div class="layout-content-container flex flex-col max-w-[1200px] flex-1 gap-6">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4 pb-2 border-b border-border-color dark:border-gray-800">
+<div class="flex min-w-72 flex-col gap-2">
+<h1 class="text-text-main dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Audit Trail &amp; Compliance</h1>
+<p class="text-text-secondary dark:text-gray-400 text-base font-normal leading-normal">Immutable chronological log of all administrative and system actions.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-10 px-4 bg-primary text-white hover:bg-blue-700 transition-colors text-sm font-bold leading-normal tracking-[0.015em] shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+<span class="truncate">Export Report</span>
+</button>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-red-200 dark:border-red-900 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-red-600" style="font-size: 64px;">gpp_maybe</span>
+</div>
+<p class="text-text-secondary dark:text-gray-400 text-sm font-medium uppercase tracking-wider">Critical Events (24h)</p>
+<p class="text-red-600 dark:text-red-400 text-3xl font-bold leading-tight">2</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-amber-200 dark:border-amber-900 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-amber-600" style="font-size: 64px;">warning</span>
+</div>
+<p class="text-text-secondary dark:text-gray-400 text-sm font-medium uppercase tracking-wider">Warnings (24h)</p>
+<p class="text-amber-600 dark:text-amber-400 text-3xl font-bold leading-tight">5</p>
+</div>
+<div class="flex flex-col gap-2 rounded-xl p-6 bg-white dark:bg-gray-900 border border-border-color dark:border-gray-800 shadow-sm relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-primary" style="font-size: 64px;">info</span>
+</div>
+<p class="text-text-secondary dark:text-gray-400 text-sm font-medium uppercase tracking-wider">Info Logs (24h)</p>
+<p class="text-text-main dark:text-white text-3xl font-bold leading-tight">142</p>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="flex flex-col gap-4 bg-white dark:bg-gray-900 p-4 rounded-xl border border-border-color dark:border-gray-800 shadow-sm">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-1 relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-secondary" style="font-size: 20px;">search</span>
+<input class="w-full bg-background-light dark:bg-gray-800 border-none rounded-lg h-12 pl-11 pr-4 text-text-main dark:text-white placeholder:text-text-secondary focus:ring-2 focus:ring-primary/20" placeholder="Search by ID, Hash, or Content details..."/>
+</div>
+<div class="flex-1 relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-secondary" style="font-size: 20px;">person_search</span>
+<input class="w-full bg-background-light dark:bg-gray-800 border-none rounded-lg h-12 pl-11 pr-4 text-text-main dark:text-white placeholder:text-text-secondary focus:ring-2 focus:ring-primary/20" placeholder="Filter by User (e.g. Alex)..."/>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 border-t border-border-color dark:border-gray-800 pt-4">
+<span class="text-xs font-semibold uppercase text-text-secondary tracking-wide mr-2">Quick Filters:</span>
+<button class="flex h-8 items-center gap-2 rounded-full bg-background-light dark:bg-gray-800 border border-transparent hover:border-primary/30 px-3 transition-all">
+<span class="text-text-main dark:text-gray-300 text-xs font-medium">Severity: All</span>
+<span class="material-symbols-outlined text-text-secondary" style="font-size: 16px;">expand_more</span>
+</button>
+<button class="flex h-8 items-center gap-2 rounded-full bg-background-light dark:bg-gray-800 border border-transparent hover:border-primary/30 px-3 transition-all">
+<span class="text-text-main dark:text-gray-300 text-xs font-medium">Action: All</span>
+<span class="material-symbols-outlined text-text-secondary" style="font-size: 16px;">expand_more</span>
+</button>
+<button class="flex h-8 items-center gap-2 rounded-full bg-background-light dark:bg-gray-800 border border-transparent hover:border-primary/30 px-3 transition-all">
+<span class="text-text-main dark:text-gray-300 text-xs font-medium">Partition: All</span>
+<span class="material-symbols-outlined text-text-secondary" style="font-size: 16px;">expand_more</span>
+</button>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-xs text-text-secondary">Showing 1-10 of 2,451 events</span>
+</div>
+</div>
+</div>
+<!-- Audit Log Table -->
+<div class="bg-white dark:bg-gray-900 rounded-xl border border-border-color dark:border-gray-800 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-gray-800 border-b border-border-color dark:border-gray-700">
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400 w-48">Timestamp</th>
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400 w-32">Severity</th>
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400 w-48">User</th>
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400 w-48">Action Type</th>
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400">Details (Before → After)</th>
+<th class="p-4 text-xs font-bold uppercase tracking-wider text-text-secondary dark:text-gray-400 w-24 text-right">Hash</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-color dark:divide-gray-800 text-sm">
+<!-- Row 1: Critical -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-24 09:12:01</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">
+<span class="material-symbols-outlined" style="font-size: 14px;">gpp_maybe</span> Critical
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" data-alt="Profile of Alex" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBoYLv-PRz2tuyYnGllkMR8K_0yakz1O1O8Tjhi-M7gLvgk0QpgRf9B7aAAxSR9EHS1uYwBAhtq-hKgXbSz8K_Iiz4-dKvdMiCStPvY1rgz4z1_tjh0cAAL6_RqphKBq786uHVKA50VbUv2U5WccOoVk4OiLcnOOfVrhotzKg9Kc2bNQEX3isLZ3PM892SYSDI2eerSyZ0eiv_XKHSnK4D2AbBce0iasW0hT5HIC_zGBBVyf9xV98-a3FCuRqlWJog_tSYFPbre2JpV");'></div>
+<span class="font-semibold text-text-main dark:text-white">Alex (CFO)</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">Policy Modification</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            Changed <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">Overdraft</span> from <span class="text-red-600 font-medium">Hard Block</span> to <span class="text-green-600 font-medium">Allow</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer" title="Immutable Hash Verified">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">8f2a...9d</span>
+</div>
+</td>
+</tr>
+<!-- Row 2: Info -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-24 09:05:22</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span> Info
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 14px;">dns</span>
+</div>
+<span class="font-semibold text-text-main dark:text-white">System</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">Partition Archived</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            Partition <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">#0042 (EU-West)</span> moved to cold storage
+                                        </td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">2b1c...44</span>
+</div>
+</td>
+</tr>
+<!-- Row 3: Warning -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-24 08:45:00</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span> Warning
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" data-alt="Profile of Sarah" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB0C2yyISaopnICTz5_VaFKlLzcZ9KvBsmKXSs8Z0o0ZVK-5tyzrlUEupcRvk7LKZ11Ndg97dIwHR4kIDE3S_ITmLx6EN3ga_aWmVmCHlb8Hh6TDWA937yha_gLH45ahJRPlX7JwgWDc2hFoQQwrT5Ix-wfa7sMcrmlkRCVGqo4jP2glVWRPn5PkP8NgosoSdPxBD5nwtfKTKED8sTpGBHlMTvcVhiBVRYaVVGey6SaVFVoDFW9_PwSVgE3gslIfFMFUK24ZkpYENQE");'></div>
+<span class="font-semibold text-text-main dark:text-white">Sarah (Controller)</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">HOLD Released</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            Multi-sig approval pending for <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">Tx #9982</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">e4a1...00</span>
+</div>
+</td>
+</tr>
+<!-- Row 4: Info -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-24 08:30:15</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span> Info
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 14px;">dns</span>
+</div>
+<span class="font-semibold text-text-main dark:text-white">System</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">Daily Reconciliation</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            Auto-balancing completed for Partition <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">#001 (Main)</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">a7b2...cc</span>
+</div>
+</td>
+</tr>
+<!-- Row 5: Info -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-24 07:15:42</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+<span class="material-symbols-outlined" style="font-size: 14px;">info</span> Info
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" data-alt="Profile of Marcus" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDLiXedVYGB_yFk4y7EXT-6tulCQNdQYMc5QON3iPnlqxmmLfApvabk8AVdm2L91hiiZNfHIC9PkJT-Kst1jQNrDhMN9apbkG1IPv7dD3doVOUKDCtTte2ijigcL1xt6xf-IRaepO9pfvg1qtjEFDcFhbNJAcRVFktQ5r9ZTR8QqDErpNE674ylpH_WZtXGnfzYOB9x6M9u1owrsE2ig1DNahzlzgj9KTmL1rEMxAi4nJV-88xrutBXmubiApNOBShN68HpnUttSGNI");'></div>
+<span class="font-semibold text-text-main dark:text-white">Marcus (Admin)</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">User Provisioning</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            Created new read-only access for <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">Audit_External_Team_A</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">f1e2...55</span>
+</div>
+</td>
+</tr>
+<!-- Row 6: Warning -->
+<tr class="group hover:bg-background-light dark:hover:bg-gray-800 transition-colors">
+<td class="p-4 font-mono text-text-secondary dark:text-gray-400 whitespace-nowrap">2023-10-23 23:59:11</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span> Warning
+                                            </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 14px;">dns</span>
+</div>
+<span class="font-semibold text-text-main dark:text-white">System</span>
+</div>
+</td>
+<td class="p-4 text-text-main dark:text-white font-medium">Latency Spike</td>
+<td class="p-4 text-text-main dark:text-gray-300">
+                                            API response time &gt; 2000ms for node <span class="font-mono text-xs bg-gray-100 dark:bg-gray-700 px-1 rounded mx-1">us-east-1a</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex items-center justify-end gap-1 text-text-secondary opacity-60 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+<span class="font-mono text-xs">99c3...b1</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-4 border-t border-border-color dark:border-gray-800 bg-background-light dark:bg-gray-900">
+<button class="flex items-center justify-center px-4 h-9 text-sm font-medium text-text-secondary bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined mr-2" style="font-size: 16px;">arrow_back</span>
+                                Previous
+                            </button>
+<div class="hidden sm:flex items-center gap-2">
+<button class="flex items-center justify-center size-9 text-sm font-medium text-white bg-primary rounded-lg shadow-sm">1</button>
+<button class="flex items-center justify-center size-9 text-sm font-medium text-text-secondary hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 rounded-lg transition-colors">2</button>
+<button class="flex items-center justify-center size-9 text-sm font-medium text-text-secondary hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 rounded-lg transition-colors">3</button>
+<span class="text-text-secondary dark:text-gray-500">...</span>
+<button class="flex items-center justify-center size-9 text-sm font-medium text-text-secondary hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700 rounded-lg transition-colors">24</button>
+</div>
+<button class="flex items-center justify-center px-4 h-9 text-sm font-medium text-text-main dark:text-white bg-white dark:bg-gray-800 border border-border-color dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+                                Next
+                                <span class="material-symbols-outlined ml-2" style="font-size: 16px;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

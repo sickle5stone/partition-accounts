@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TreasuryOS - Review &amp; Fund Partition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-white font-display min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7ebf3] dark:border-gray-800 bg-white dark:bg-[#1a202c] px-6 lg:px-10 py-3 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-xl font-extrabold leading-tight tracking-tight">TreasuryOS</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<button class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<button class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">help</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-700">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-[#0d121b] dark:text-white">Alexandra Chen</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">CFO, Global Ops</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white dark:border-gray-700 shadow-sm" data-alt="Profile picture of a professional woman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDm1MMkH6XsKv9FeQQqWPi-HgTNNa7I_stbvrtzwWe_ySidmIGn996NLwV32p0MNTU6e730dXppRf7tOWok3XaZtwxBeeaoBSHj1KRj1PTtA-YyMcV0lj5UMaaZilcOLMg_c5E912VRZlWyo1KpW7ph4iibyBuOe3m0Zl38O21onRjS3ClTHEYnGkjZ4QgBwOb8yh0iMaiOrYKT1Kd5O2n0suN15gzfh5MoQiO4GntSMqOQY7HBeslWI0HrZbUhbOXFcWIab7403Bub");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1024px] flex flex-col gap-8">
+<!-- Breadcrumbs -->
+<nav class="flex flex-wrap gap-2 text-sm">
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="text-gray-400">/</span>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Accounts</a>
+<span class="text-gray-400">/</span>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Create Partition</a>
+<span class="text-gray-400">/</span>
+<span class="text-primary font-medium">Review &amp; Fund</span>
+</nav>
+<!-- Header & Step Indicator -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl md:text-4xl font-black text-[#0d121b] dark:text-white tracking-tight">Review &amp; Fund Partition</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base">Step 4 of 4: Verify configuration and allocate initial liquidity.</p>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Configuration</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Permissions</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Ledger Mapping</span>
+<span class="text-xs font-bold uppercase tracking-wider text-primary">Review &amp; Fund</span>
+</div>
+<div class="h-2 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+<!-- Left Column: Review Configuration -->
+<section class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-white dark:bg-[#1a202c] rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center bg-gray-50 dark:bg-gray-800/50">
+<h3 class="text-lg font-bold text-[#0d121b] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">list_alt</span>
+                                Partition Configuration
+                            </h3>
+<button class="text-sm font-medium text-primary hover:text-blue-700 dark:hover:text-blue-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-base">edit</span> Edit
+                            </button>
+</div>
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-6">
+<!-- Group 1 -->
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Partition Name</p>
+<p class="text-base font-bold text-[#0d121b] dark:text-white">EMEA-Operations-01</p>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Unique Identifier</p>
+<p class="text-base font-medium text-[#0d121b] dark:text-white font-mono bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded inline-block">P-8829-XJ9</p>
+</div>
+<!-- Group 2 -->
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Parent Header Account</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400 text-lg">account_balance</span>
+<p class="text-base font-medium text-[#0d121b] dark:text-white">Global Treasury Header (...8841)</p>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Ledger Code</p>
+<p class="text-base font-medium text-[#0d121b] dark:text-white">GL-104-220-EMEA</p>
+</div>
+<!-- Group 3 -->
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Approval Policy</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold">Multi-Sig</span>
+<span class="text-sm font-medium">2 of 3 Approvers</span>
+</div>
+</div>
+<div class="space-y-1">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Reporting Frequency</p>
+<p class="text-base font-medium text-[#0d121b] dark:text-white">Daily-Net (EOD)</p>
+</div>
+<!-- Full width items -->
+<div class="md:col-span-2 space-y-2 pt-2 border-t border-gray-100 dark:border-gray-700">
+<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-4">Permitted Currencies</p>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-medium bg-gray-50 dark:bg-gray-800">
+<span class="bg-blue-600 rounded-full size-2"></span> USDC
+                                    </span>
+<span class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-medium bg-gray-50 dark:bg-gray-800">
+<span class="bg-green-600 rounded-full size-2"></span> EURC
+                                    </span>
+<span class="flex items-center gap-1 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 text-sm font-medium bg-gray-50 dark:bg-gray-800">
+<span class="bg-yellow-600 rounded-full size-2"></span> PYUSD
+                                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Warning Message -->
+<div class="flex items-start gap-4 p-4 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 rounded-lg text-amber-800 dark:text-amber-200 text-sm">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-400 shrink-0">info</span>
+<div>
+<p class="font-bold mb-1">Partition Funding Mechanics</p>
+<p class="opacity-90">Allocated funds are earmarked logically. The actual assets remain in the Header Account's custody until a withdrawal or transfer is executed from this partition.</p>
+</div>
+</div>
+</section>
+<!-- Right Column: Funding Action -->
+<aside class="lg:col-span-1 flex flex-col gap-6">
+<div class="bg-primary/5 dark:bg-blue-900/10 rounded-xl border border-primary/20 dark:border-blue-500/20 shadow-md relative overflow-hidden">
+<!-- Decorative bg -->
+<div class="absolute -top-10 -right-10 size-40 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="px-6 py-5 border-b border-primary/10 dark:border-blue-500/20 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+<h3 class="text-lg font-bold text-primary dark:text-blue-400 flex items-center gap-2">
+<span class="material-symbols-outlined">savings</span>
+                                Initial Funding
+                            </h3>
+</div>
+<div class="p-6 flex flex-col gap-6">
+<!-- Source Details -->
+<div>
+<label class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">Source: Header Account</label>
+<div class="p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs text-gray-500">Available Liquidity</span>
+<span class="text-xs font-bold text-green-600 dark:text-green-400">Active</span>
+</div>
+<div class="text-xl font-bold text-[#0d121b] dark:text-white tabular-nums tracking-tight">
+                                        $12,500,000.00 <span class="text-sm font-medium text-gray-500">USD</span>
+</div>
+</div>
+</div>
+<!-- Input -->
+<div>
+<label class="text-sm font-bold text-[#0d121b] dark:text-white mb-2 block" for="amount">Reservation Amount</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="text-gray-500 font-bold">$</span>
+</div>
+<input class="block w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-white pl-7 pr-16 py-3 focus:border-primary focus:ring-primary sm:text-lg font-bold shadow-sm" id="amount" name="amount" placeholder="0.00" type="text"/>
+<div class="absolute inset-y-0 right-0 flex items-center">
+<label class="sr-only" for="currency">Currency</label>
+<select class="h-full rounded-r-lg border-transparent bg-transparent py-0 pl-2 pr-7 text-gray-500 dark:text-gray-300 focus:ring-2 focus:ring-primary focus:border-primary sm:text-sm font-medium" id="currency" name="currency">
+<option>USD</option>
+<option>EUR</option>
+<option>GBP</option>
+</select>
+</div>
+</div>
+<div class="mt-2 flex justify-between text-xs text-gray-500 dark:text-gray-400">
+<span>Remaining in Header:</span>
+<span class="font-medium tabular-nums">$12,500,000.00</span>
+</div>
+</div>
+<!-- Quick select buttons -->
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-xs font-medium border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition">Min Reserve</button>
+<button class="flex-1 py-1.5 text-xs font-medium border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition">10%</button>
+<button class="flex-1 py-1.5 text-xs font-medium border border-gray-200 dark:border-gray-600 rounded bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition">25%</button>
+</div>
+</div>
+</div>
+<!-- Final Actions -->
+<div class="flex flex-col gap-3 mt-4">
+<button class="w-full flex justify-center items-center gap-2 bg-primary hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-blue-900/20 transition-all transform active:scale-[0.99]">
+<span>Confirm &amp; Create Partition</span>
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="w-full text-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-[#0d121b] dark:hover:text-white py-2 transition-colors">
+                            Back to Previous Step
+                        </button>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto border-t border-gray-200 dark:border-gray-800 py-6">
+<div class="max-w-[1024px] mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 gap-4">
+<p>© 2024 TreasuryOS Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-gray-600 dark:hover:text-gray-300" href="#">Privacy Policy</a>
+<a class="hover:text-gray-600 dark:hover:text-gray-300" href="#">Terms of Service</a>
+<a class="hover:text-gray-600 dark:hover:text-gray-300" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

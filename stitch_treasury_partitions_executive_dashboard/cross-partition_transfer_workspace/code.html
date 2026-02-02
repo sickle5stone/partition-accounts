@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cross-Partition Transfer Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;family=Noto+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table containers */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation / Header -->
+<header class="w-full bg-white dark:bg-[#1a2234] border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Cross-Partition Transfer</h1>
+<div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span>Treasury Gateway Active</span>
+<span class="mx-1 text-slate-300 dark:text-slate-700">|</span>
+<span class="font-mono">ID: #XPT-9928</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                History
+            </button>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                Support
+            </button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 layout-container flex flex-col md:flex-row h-full">
+<!-- Left Panel: Configuration Form -->
+<div class="w-full md:w-7/12 lg:w-1/2 p-6 md:p-10 flex flex-col gap-8 overflow-y-auto max-h-[calc(100vh-80px)] custom-scrollbar">
+<!-- Progress Indicator -->
+<div class="w-full">
+<div class="flex items-center justify-between text-sm font-medium mb-2">
+<span class="text-primary">Configure</span>
+<span class="text-slate-400">Review</span>
+<span class="text-slate-400">Execute</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-primary w-1/3 h-full"></div>
+<div class="bg-slate-300 dark:bg-slate-700 w-2/3 h-full"></div>
+</div>
+<p class="mt-4 text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                    Move funds between logical sub-ledgers while maintaining header balance integrity. Transactions are atomic and settle instantly within the private ledger.
+                </p>
+</div>
+<!-- Warning Banner -->
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/50 rounded-lg p-4 flex gap-3 items-start">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-500 shrink-0">warning</span>
+<div class="text-sm">
+<p class="font-bold text-amber-800 dark:text-amber-400 mb-1">Partition Policy Notice</p>
+<p class="text-amber-700 dark:text-amber-500/90">Source Partition "Ops-Alpha-01" has a daily transfer limit of $2.5M. Remaining allowance: $1.2M.</p>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="flex flex-col gap-6">
+<!-- Source Partition -->
+<div class="relative group">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Source Partition (Debit)</label>
+<div class="relative">
+<select class="appearance-none w-full bg-white dark:bg-[#1a2234] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-4 pr-10 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-medium">
+<option disabled="" value="">Select Source Partition</option>
+<option selected="" value="ops-alpha">Ops-Alpha-01 • Operations • $5,240,000.00 Available</option>
+<option value="res-beta">Res-Beta-04 • Reserves • $12,500,000.00 Available</option>
+<option value="treasury-main">Try-Main-00 • Treasury Main • $840,000.00 Available</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<div class="mt-2 flex justify-between text-xs text-slate-500">
+<span>Ledger ID: 0x8a...42f9</span>
+<span class="text-emerald-600 dark:text-emerald-400 font-medium">Status: Active</span>
+</div>
+</div>
+<!-- Destination Partition -->
+<div class="relative group">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Destination Partition (Credit)</label>
+<div class="relative">
+<select class="appearance-none w-full bg-white dark:bg-[#1a2234] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-4 pr-10 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-medium">
+<option disabled="" value="">Select Destination Partition</option>
+<option selected="" value="pay-euro">Pay-Euro-02 • Payroll EU • $1,100,000.00 Available</option>
+<option value="inv-apac">Inv-APAC-05 • Investments APAC • $3,450,000.00 Available</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+<div class="mt-2 flex justify-between text-xs text-slate-500">
+<span>Ledger ID: 0x4b...91c2</span>
+<span class="text-emerald-600 dark:text-emerald-400 font-medium">Status: Active</span>
+</div>
+</div>
+<!-- Amount & Currency -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="sm:col-span-2">
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Transfer Amount</label>
+<div class="relative">
+<input class="w-full bg-white dark:bg-[#1a2234] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-4 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-bold text-lg font-mono placeholder-slate-400" placeholder="0.00" type="text" value="500,000.00"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-primary bg-primary/10 hover:bg-primary/20 px-2 py-1 rounded transition-colors uppercase">
+                                MAX
+                            </button>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Currency</label>
+<div class="relative">
+<select class="appearance-none w-full bg-white dark:bg-[#1a2234] border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-4 pr-10 text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all font-medium">
+<option value="USD">USD</option>
+<option value="EUR">EUR</option>
+<option value="USDC">USDC</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-auto pt-8 flex flex-col sm:flex-row gap-4 border-t border-slate-200 dark:border-slate-800">
+<button class="flex-1 bg-primary hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2 text-lg">
+                    Confirm Transfer
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="flex-none px-6 py-4 bg-white dark:bg-[#1a2234] border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                    Simulate
+                </button>
+</div>
+</div>
+<!-- Right Panel: Visualization & Summary -->
+<div class="w-full md:w-5/12 lg:w-1/2 bg-slate-50 dark:bg-[#0d121b] border-l border-slate-200 dark:border-slate-800 p-6 md:p-10 flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Impact Analysis</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">Review the projected state of your partitions post-transfer.</p>
+</div>
+<!-- HOLD-to-HOLD Visualizer -->
+<div class="bg-white dark:bg-[#1a2234] rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-6xl">account_balance</span>
+</div>
+<!-- Header Balance (Static) -->
+<div class="mb-8">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-slate-500">Global Header Balance</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">CONSTANT</span>
+</div>
+<div class="h-12 w-full bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center px-4 border border-slate-200 dark:border-slate-700">
+<span class="font-mono font-bold text-slate-400 text-lg">$10,000,000.00</span>
+<span class="ml-auto material-symbols-outlined text-slate-400 text-sm">lock</span>
+</div>
+</div>
+<!-- Sub-Ledger Movement -->
+<div class="relative flex gap-4 items-stretch">
+<!-- Source Bucket -->
+<div class="flex-1 flex flex-col gap-2">
+<span class="text-xs font-semibold text-slate-500">Source (Debit)</span>
+<div class="h-32 bg-red-50 dark:bg-red-900/10 rounded-lg border border-red-100 dark:border-red-900/30 flex flex-col justify-end relative overflow-hidden group">
+<div class="bg-red-500/10 absolute inset-0"></div>
+<div class="p-3 relative z-10">
+<div class="text-red-600 dark:text-red-400 font-bold font-mono text-sm">-$500k</div>
+<div class="text-xs text-red-600/70 dark:text-red-400/70">Sub-ledger A</div>
+</div>
+</div>
+</div>
+<!-- Flow Arrow -->
+<div class="flex flex-col justify-center items-center text-primary w-8 shrink-0 relative">
+<div class="h-0.5 w-full bg-current absolute top-1/2 -translate-y-1/2"></div>
+<span class="material-symbols-outlined z-10 bg-white dark:bg-[#1a2234]">arrow_forward_ios</span>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[20px] text-[10px] font-bold bg-primary text-white px-1.5 py-0.5 rounded animate-pulse">
+                            TRANSFER
+                        </div>
+</div>
+<!-- Destination Bucket -->
+<div class="flex-1 flex flex-col gap-2">
+<span class="text-xs font-semibold text-slate-500">Destination (Credit)</span>
+<div class="h-32 bg-emerald-50 dark:bg-emerald-900/10 rounded-lg border border-emerald-100 dark:border-emerald-900/30 flex flex-col justify-end relative overflow-hidden group">
+<div class="bg-emerald-500/10 absolute inset-0"></div>
+<div class="p-3 relative z-10">
+<div class="text-emerald-600 dark:text-emerald-400 font-bold font-mono text-sm">+$500k</div>
+<div class="text-xs text-emerald-600/70 dark:text-emerald-400/70">Sub-ledger B</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Table -->
+<div class="bg-white dark:bg-[#1a2234] rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
+<table class="w-full text-sm text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
+<tr>
+<th class="px-6 py-3 font-semibold">Partition</th>
+<th class="px-6 py-3 font-semibold text-right">Before</th>
+<th class="px-6 py-3 font-semibold text-right">After</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Source Row -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 rounded bg-slate-300 dark:bg-slate-600 group-hover:bg-red-400 transition-colors"></div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Ops-Alpha-01</p>
+<p class="text-xs text-slate-500">Source</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-mono text-slate-600 dark:text-slate-300">$5,240,000.00</td>
+<td class="px-6 py-4 text-right font-mono font-bold text-red-600 dark:text-red-400">$4,740,000.00</td>
+</tr>
+<!-- Destination Row -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 rounded bg-slate-300 dark:bg-slate-600 group-hover:bg-emerald-400 transition-colors"></div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Pay-Euro-02</p>
+<p class="text-xs text-slate-500">Destination</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right font-mono text-slate-600 dark:text-slate-300">$1,100,000.00</td>
+<td class="px-6 py-4 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">$1,600,000.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Security Note -->
+<div class="mt-auto flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-600">
+<span class="material-symbols-outlined text-sm">lock_clock</span>
+<span>Cryptographically secured via Private Settlement Layer. Last sync: 2s ago.</span>
+</div>
+</div>
+</main>
+</body></html>

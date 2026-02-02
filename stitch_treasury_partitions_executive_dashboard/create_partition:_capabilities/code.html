@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TreasuryOS - Create Partition</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#161b26",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #324467; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b628b; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar -->
+<aside class="w-72 hidden md:flex flex-col border-r border-slate-800 bg-[#111722] h-full flex-shrink-0">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col px-3 pt-2">
+<h1 class="text-white text-xl font-bold leading-normal tracking-tight">TreasuryOS</h1>
+<p class="text-[#92a4c9] text-xs font-normal leading-normal tracking-wide mt-1">Global Corp Ltd.</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#1e2532] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#92a4c9] group-hover:text-white">cottage</span>
+<p class="text-[#92a4c9] group-hover:text-white text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#1e2532] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#92a4c9] group-hover:text-white">account_balance_wallet</span>
+<p class="text-[#92a4c9] group-hover:text-white text-sm font-medium leading-normal">Accounts</p>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg bg-primary/20 border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined text-primary icon-filled">pie_chart</span>
+<p class="text-white text-sm font-bold leading-normal">Partitions</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#1e2532] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#92a4c9] group-hover:text-white">list_alt</span>
+<p class="text-[#92a4c9] group-hover:text-white text-sm font-medium leading-normal">Transactions</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-[#1e2532] transition-colors group" href="#">
+<span class="material-symbols-outlined text-[#92a4c9] group-hover:text-white">settings</span>
+<p class="text-[#92a4c9] group-hover:text-white text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex items-center gap-3 px-3 py-4 border-t border-slate-800 mt-auto">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-xs font-bold text-white">
+                        JD
+                    </div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-medium">John Doe</p>
+<p class="text-[#92a4c9] text-xs">CFO Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Navigation / Breadcrumbs mobile -->
+<div class="md:hidden flex items-center p-4 border-b border-slate-800 bg-[#111722]">
+<span class="material-symbols-outlined text-white mr-3">menu</span>
+<span class="text-white font-bold">TreasuryOS</span>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-4 md:p-10 lg:px-24">
+<div class="max-w-[1000px] mx-auto pb-20">
+<!-- Page Heading & Progress -->
+<header class="mb-10">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-6">
+<div class="flex flex-col gap-2">
+<h2 class="text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Create New Partition</h2>
+<p class="text-[#92a4c9] text-base font-normal">Step 2 of 4: Capabilities &amp; Currency</p>
+</div>
+<!-- Buttons placeholder for layout balance if needed -->
+</div>
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end mb-1">
+<span class="text-white text-sm font-semibold">Step 2</span>
+<span class="text-primary text-sm font-semibold">50% Complete</span>
+</div>
+<div class="w-full h-2 bg-[#232f48] rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 50%"></div>
+</div>
+</div>
+</header>
+<!-- Form Content -->
+<form class="flex flex-col gap-10">
+<!-- Section 1: Asset Types -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white text-xl font-bold tracking-tight">1. Allowed Asset Types</h3>
+<button class="text-primary text-sm font-medium hover:text-blue-400" type="button">View Policy Guidelines</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Option 1: Cash -->
+<label class="relative group cursor-pointer">
+<input checked="" class="peer sr-only" name="asset_type" type="radio" value="cash"/>
+<div class="flex flex-col h-full p-5 rounded-xl bg-surface-dark border border-slate-700 hover:border-slate-500 peer-checked:border-primary peer-checked:bg-[#151a25] peer-checked:ring-1 peer-checked:ring-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+<span class="material-symbols-outlined text-[28px]">payments</span>
+</div>
+<div class="w-6 h-6 rounded-full border border-slate-600 peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center">
+<div class="w-2.5 h-2.5 bg-white rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div> <!-- Corrected selection circle logic via CSS classes on parent not fully reliable without JS, simulating visually with peer-checked on input -->
+<span class="material-symbols-outlined text-white text-sm opacity-0 peer-checked:opacity-100 absolute">check</span>
+</div>
+</div>
+<div class="mt-auto">
+<h4 class="text-white text-lg font-bold mb-1">Cash Balance</h4>
+<p class="text-[#92a4c9] text-sm leading-relaxed">Traditional fiat custody accounts held in regulated banks. Supports standard wire transfers.</p>
+</div>
+<!-- Visual Image Area -->
+<div class="mt-4 h-24 w-full rounded-lg bg-cover bg-center opacity-50 grayscale group-hover:grayscale-0 peer-checked:grayscale-0 transition-all duration-500" data-alt="Abstract green financial data waves representing cash flow" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBut9bcAZLDUjUqzdFVujjyL2BJefuvqg7KRUNT6PkW2CIXRLY-Nlb2SaAZTUDf4zbChFVQOyyYVwzOPGtPM1GTE9dviaJr6ZmElHLY51RENSEniZOmxVk0tw9VJ2nmcyP0ApWWN5EOucLgUxer4vDPbh0lUvh0cU89buBcas89YUIjDjQp1PNYeLb1rRDS482Q8cs_a5qwHmrUOnarZV2lnar1CMEr6HsxwywiOelqPZdnpW4q2Ted30IvCogkSNw_WvP7FYYPwVjh');">
+</div>
+</div>
+</label>
+<!-- Option 2: Deposit Token -->
+<label class="relative group cursor-pointer">
+<input class="peer sr-only" name="asset_type" type="radio" value="token"/>
+<div class="flex flex-col h-full p-5 rounded-xl bg-surface-dark border border-slate-700 hover:border-slate-500 peer-checked:border-primary peer-checked:bg-[#151a25] peer-checked:ring-1 peer-checked:ring-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined text-[28px]">token</span>
+</div>
+<div class="w-6 h-6 rounded-full border border-slate-600 peer-checked:border-primary flex items-center justify-center relative">
+<span class="material-symbols-outlined text-primary text-base opacity-0 peer-checked:opacity-100 font-bold">check</span>
+</div>
+</div>
+<div class="mt-auto">
+<h4 class="text-white text-lg font-bold mb-1">Deposit Token</h4>
+<p class="text-[#92a4c9] text-sm leading-relaxed">Blockchain-native commercial bank money. Enables 24/7 programmable settlements.</p>
+</div>
+<!-- Visual Image Area -->
+<div class="mt-4 h-24 w-full rounded-lg bg-cover bg-center opacity-50 grayscale group-hover:grayscale-0 peer-checked:grayscale-0 transition-all duration-500" data-alt="Abstract blue digital blockchain network connections" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDCvRprH9nwIGmXZYeIo4wYXttKccl5a_sb3Ta3rRQhMpLZ86BLIjnXNT1hPrmhSWoFrU97UWbpoc54I6ol6XEefgD8E2Tpw-BXZ0b1fLwHAcbddpsTk8VH0qRcMQmwkJjJYha62ssTQ4FL130Z0vF61S5K2hrljUJlE_E5-vqFE8tM0ldq-6Y3eLfLFpL4uLN1EpIwstTfgt_aaAoZ5pvD1rpqilDKih4_7DWPSjr4pe4WfBPTcAxwtvao42qbRBCMjPcJjRg-8ZPR');">
+</div>
+</div>
+</label>
+</div>
+</section>
+<hr class="border-slate-800/60"/>
+<!-- Section 2: Allowed Currencies -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white text-xl font-bold tracking-tight">2. Allowed Currencies</h3>
+<div class="flex gap-4">
+<button class="text-[#92a4c9] text-sm hover:text-white" type="button">Clear</button>
+<button class="text-primary text-sm font-medium hover:text-blue-400" type="button">Select All</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+<!-- Active Item -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#232f48] border border-primary peer-checked:bg-primary/10 peer-checked:border-primary hover:bg-[#2a3650] transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇺🇸</div>
+<div>
+<p class="text-white font-bold text-sm">USD</p>
+<p class="text-xs text-[#92a4c9]">US Dollar</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled">check_circle</span>
+</div>
+</label>
+<!-- Active Item -->
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇪🇺</div>
+<div>
+<p class="text-white font-bold text-sm">EUR</p>
+<p class="text-xs text-[#92a4c9]">Euro</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<!-- Inactive Item -->
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇬🇧</div>
+<div>
+<p class="text-white font-bold text-sm">GBP</p>
+<p class="text-xs text-[#92a4c9]">British Pound</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<!-- Inactive Item -->
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇯🇵</div>
+<div>
+<p class="text-white font-bold text-sm">JPY</p>
+<p class="text-xs text-[#92a4c9]">Japanese Yen</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<!-- Inactive Item -->
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇸🇬</div>
+<div>
+<p class="text-white font-bold text-sm">SGD</p>
+<p class="text-xs text-[#92a4c9]">Singapore Dollar</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<!-- Inactive Item -->
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇨🇭</div>
+<div>
+<p class="text-white font-bold text-sm">CHF</p>
+<p class="text-xs text-[#92a4c9]">Swiss Franc</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<!-- More Items... -->
+<label class="cursor-pointer">
+<input class="peer sr-only" type="checkbox"/>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-surface-dark border border-slate-700 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-slate-500 transition-colors">
+<div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-xs font-bold text-slate-800 shadow-sm">🇦🇺</div>
+<div>
+<p class="text-white font-bold text-sm">AUD</p>
+<p class="text-xs text-[#92a4c9]">Australian Dollar</p>
+</div>
+<span class="material-symbols-outlined text-primary ml-auto text-lg icon-filled opacity-0 peer-checked:opacity-100">check_circle</span>
+</div>
+</label>
+<div class="flex items-center justify-center gap-2 p-3 rounded-lg border border-dashed border-slate-700 hover:border-slate-500 cursor-pointer transition-colors text-[#92a4c9] hover:text-white">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm font-medium">Add Currency</span>
+</div>
+</div>
+</section>
+<hr class="border-slate-800/60"/>
+<!-- Section 3: Operational Controls -->
+<section>
+<h3 class="text-white text-xl font-bold tracking-tight mb-4">3. Operational Controls</h3>
+<div class="flex flex-col gap-4">
+<!-- Control 1 -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-dark border border-slate-800">
+<div class="flex gap-4">
+<div class="p-2 rounded-lg bg-[#232f48] h-fit">
+<span class="material-symbols-outlined text-white">input</span>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-base font-bold">Inbound Receipts</p>
+<p class="text-[#92a4c9] text-sm max-w-md">Allow this partition to receive funds from external accounts and other internal partitions.</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Control 2 -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-dark border border-slate-800">
+<div class="flex gap-4">
+<div class="p-2 rounded-lg bg-[#232f48] h-fit">
+<span class="material-symbols-outlined text-white">output</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<p class="text-white text-base font-bold">Outbound Payments</p>
+<span class="bg-amber-500/10 text-amber-500 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-500/20 uppercase tracking-wide">High Risk</span>
+</div>
+<p class="text-[#92a4c9] text-sm max-w-md">Enable external wire transfers and blockchain settlements. Disabling this creates a receive-only "cold" partition.</p>
+</div>
+</div>
+<!-- Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</form>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="border-t border-slate-800 bg-[#111722] p-4 md:px-10 absolute bottom-0 w-full z-10 flex justify-between items-center">
+<button class="px-6 py-2.5 rounded-lg border border-slate-600 text-white font-medium hover:bg-slate-800 transition-colors">
+                    Back
+                </button>
+<div class="flex gap-4">
+<button class="text-[#92a4c9] text-sm font-medium hover:text-white px-4 transition-colors">
+                        Save as Draft
+                    </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold hover:bg-blue-600 transition-colors shadow-[0_0_15px_rgba(17,82,212,0.4)]">
+                        Next: Limits
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>
